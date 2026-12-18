@@ -78,3 +78,6 @@ Thumbs.db
 *.tmp
 *.swp
 
+# Sensitive local files
+cookies.txt
+cookies*.txt
