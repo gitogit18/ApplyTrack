@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\ScheduleController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\ApplicationController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\DashboardController;
 
 Route::get('/health', function () {
     return response()->json([
@@ -19,6 +20,7 @@ Route::post('/login', [AuthController::class, 'login']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'user']);
+    Route::get('/dashboard', [DashboardController::class, 'index']);
 
     Route::apiResource('applications', ApplicationController::class);
 
