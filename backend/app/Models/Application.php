@@ -18,7 +18,24 @@ class Application extends Model
         'job_url',
         'applied_at',
         'notes',
+        'card_color',
     ];
+
+    protected static function booted(): void
+    {
+        static::creating(function (Application $application) {
+            $colors = [
+                'butter',
+                'peach',
+                'mint',
+                'lavender',
+                'sky',
+                'rose',
+            ];
+
+            $application->card_color = $colors[array_rand($colors)];
+        });
+    }
 
     protected function casts(): array
     {

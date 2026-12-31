@@ -5,7 +5,10 @@ import AppLayout from '../../components/layout/AppLayout'
 import KanbanBoard from '../../components/kanban/KanbanBoard'
 import AddApplicationModal from '../../components/kanban/AddApplicationModal'
 import ApplicationDetailDrawer from '../../components/kanban/ApplicationDetailDrawer'
+import SummaryCards from '../../components/dashboard/SummaryCards'
+import RecentApplications from '../../components/dashboard/RecentApplications'
 import { useApplications } from '../../hooks/useApplications'
+import { useDashboard } from '../../hooks/useDashboard'
 import type { Application } from '../../types/application'
 
 export default function DashboardPage() {
@@ -14,6 +17,7 @@ export default function DashboardPage() {
     useState<Application | null>(null)
 
   const { data, isLoading, isError, error } = useApplications()
+  const dashboardQuery = useDashboard()
 
   return (
     <AppLayout>
@@ -35,6 +39,26 @@ export default function DashboardPage() {
           Add Application
         </button>
       </div>
+
+      {dashboardQuery.isLoading ? (
+        <div className="mb-8 text-sm text-slate-500">
+          Loading dashboard summary...
+        </div>
+      ) : dashboardQuery.isError ? (
+        <div className="mb-8 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+          Failed to load dashboard summary.
+        </div>
+      ) : dashboardQuery.data ? (
+        <>
+          <SummaryCards data={dashboardQuery.data.data} />
+
+          <div className="mb-8">
+            <RecentApplications
+              applications={dashboardQuery.data.data.recent_applications}
+            />
+          </div>
+        </>
+      ) : null}
 
       {isLoading ? (
         <div className="py-12 text-center text-sm text-slate-500">

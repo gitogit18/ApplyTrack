@@ -14,6 +14,7 @@ class ApplicationResource extends JsonResource
             'company_name' => $this->company_name,
             'position' => $this->position,
             'status' => $this->status,
+            'card_color' => $this->card_color,
             'job_type' => $this->job_type,
             'location' => $this->location,
             'job_url' => $this->job_url,

@@ -5,11 +5,20 @@ export type ApplicationStatus =
   | 'Offer'
   | 'Rejected'
 
+export type ApplicationCardColor =
+  | 'butter'
+  | 'peach'
+  | 'mint'
+  | 'lavender'
+  | 'sky'
+  | 'rose'
+
 export interface Application {
   id: number
   company_name: string
   position: string
   status: ApplicationStatus
+  card_color: ApplicationCardColor
   job_type: string | null
   location: string | null
   job_url: string | null

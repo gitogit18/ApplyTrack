@@ -46,7 +46,7 @@ function KanbanColumn({
   })
 
   return (
-    <section className="w-[280px] min-w-[280px]">
+    <section className="flex min-h-0 w-[280px] min-w-[280px] flex-col">
       <div className="mb-4 flex items-center gap-2">
         <span className={`h-2.5 w-2.5 rounded-full ${column.color}`} />
         <h2 className="text-sm font-semibold text-slate-700">
@@ -59,18 +59,20 @@ function KanbanColumn({
 
       <div
         ref={setNodeRef}
-        className={`flex min-h-[420px] flex-col gap-3 rounded-xl p-3 transition-colors ${
+        className={`max-h-[calc(100vh-220px)] min-h-0 flex-1 overflow-y-auto rounded-xl p-3 transition-colors ${
           isOver ? 'bg-blue-100' : 'bg-slate-100/80'
         }`}
       >
         {applications.length > 0 ? (
-          applications.map((application) => (
-            <ApplicationCard
-              key={application.id}
-              application={application}
-              onClick={() => onApplicationClick(application)}
-            />
-          ))
+          <div className="flex flex-col gap-3">
+            {applications.map((application) => (
+              <ApplicationCard
+                key={application.id}
+                application={application}
+                onClick={() => onApplicationClick(application)}
+              />
+            ))}
+          </div>
         ) : (
           <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-slate-300 p-4">
             <p className="text-center text-xs text-slate-400">

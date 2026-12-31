@@ -22,8 +22,8 @@ class DashboardController extends Controller
             ->groupBy('status')
             ->pluck('total', 'status');
 
-        $inProgress = (int) ($applicationBreakdown['Assessment'] ?? 0)
-            + (int) ($applicationBreakdown['Interview'] ?? 0);
+        $inProgress = (int) ($applicationBreakdown['Applied'] ?? 0)
+            + (int) ($applicationBreakdown['Assessment'] ?? 0);
 
         $upcomingSchedules = $user->applications()
             ->with(['schedules' => function ($query) {

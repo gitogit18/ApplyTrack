@@ -1,11 +1,44 @@
 import { MapPin, CalendarDays, ExternalLink } from 'lucide-react'
 import { useDraggable } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
-import type { Application } from '../../types/application'
+import type {
+  Application,
+  ApplicationCardColor,
+} from '../../types/application'
 
 interface ApplicationCardProps {
   application: Application
   onClick?: () => void
+}
+
+const cardColors: Record<
+  ApplicationCardColor,
+  { background: string; border: string }
+> = {
+  butter: {
+    background: '#FFF9DB',
+    border: '#F5DF87',
+  },
+  peach: {
+    background: '#FFF0E6',
+    border: '#F4C5A4',
+  },
+  mint: {
+    background: '#E8F7EE',
+    border: '#A9D8B9',
+  },
+  lavender: {
+    background: '#F1EDFF',
+    border: '#C9BAF5',
+  },
+  sky: {
+    background: '#EAF5FF',
+    border: '#B5D5F2',
+  },
+  rose: {
+    background: '#FDEEF1',
+    border: '#F1BEC9',
+  },
 }
 
 export default function ApplicationCard({
@@ -28,6 +61,9 @@ export default function ApplicationCard({
       })
     : null
 
+  const cardColor =
+    cardColors[application.card_color] ?? cardColors.butter
+
   return (
     <article
       ref={setNodeRef}
@@ -38,8 +74,10 @@ export default function ApplicationCard({
         transform: CSS.Transform.toString(transform),
         opacity: isDragging ? 0.4 : 1,
         touchAction: 'none',
+        backgroundColor: cardColor.background,
+        borderColor: cardColor.border,
       }}
-      className="cursor-grab rounded-xl border border-amber-200 bg-amber-50 p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md active:cursor-grabbing"
+      className="cursor-grab rounded-xl border p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md active:cursor-grabbing"
     >
       <div className="mb-3 flex items-start justify-between gap-2">
         <div>
